@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>삼국지 V 황금판 COMPLETE EDITION</title>
+<meta name="description" content="삼국지 V 황금판 2.5 한글패치를 바탕으로 화면을 고해상도로 새로 그리고 새 기능을 더한 무료 팬 패치. HD 판과 클래식판을 내려받을 수 있습니다.">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="삼국지 V 황금판 COMPLETE EDITION">
+<meta property="og:description" content="고해상도로 새로 그린 삼국지 V 황금판. 무료 팬 패치.">
+<meta property="og:url" content="https://kun77777.github.io/sam5goldce/">
+<meta property="og:image" content="https://kun77777.github.io/sam5goldce/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 어두운 화면과 밝은 화면이 번갈아 나옵니다. 금색은 게임 로고에서 가져왔습니다. */
+:root{color-scheme:dark;--bg:#0c0d10;--bg2:#15171b;--line:#2d3036;--text:#f4f2ec;--mute:#b3b1aa;--gold:#d2ae6d;--head:67px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font-weight:900;font-size:clamp(32px,4.2vw,56px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+h3{font-weight:700;font-size:21px;line-height:1.4;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.in{width:min(1280px,100% - 48px);margin-inline:auto}
+section{padding:clamp(76px,9vw,128px) 0;position:relative}
+.light{--bg:#f4f2ed;--line:#d8d4ca;--text:#14161b;--mute:#5b5952;--gold:#8a6420;background:var(--bg);color:var(--text)}
+.lead{margin-top:16px;max-width:36em;color:var(--mute);text-wrap:pretty}
+.mid{text-align:center}
+.mid .lead{margin-inline:auto}
+
+.news{display:flex;align-items:center;justify-content:center;gap:12px;height:44px;background:#a52a24;color:#fff;font-size:17px;text-decoration:none;white-space:nowrap}
+.news b{font-weight:900}
+.news:hover{background:#bb342d}
+.news:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+header{position:sticky;top:0;z-index:5;background:#08090b;border-bottom:1px solid #24262b}
+header .in{display:flex;align-items:center;gap:34px;height:66px;white-space:nowrap;width:min(1440px,100% - 48px)}
+header b{font-weight:900;font-size:19px;letter-spacing:-.02em}
+header nav{display:flex;gap:30px;margin-right:auto;font-size:16px;font-weight:500}
+header a{text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:15px 38px;background:#d2ae6d;color:#14110a;font-weight:700;font-size:18px;line-height:1.4;text-align:center;text-decoration:none;box-shadow:0 0 0 3px #0c0d10,0 0 0 4px #d2ae6d}
+.btn:hover{background:#e6c78d}
+header .btn{margin-left:auto;padding:7px 20px;font-size:16px;box-shadow:none}
+
+/* 큰 그림 화면: 그림은 오른쪽, 글은 왼쪽 */
+.full{padding:0;overflow:hidden;isolation:isolate}
+.full>.in{display:grid;align-content:center;justify-items:start;min-height:min(840px,100svh - var(--head) - 44px);padding:70px 0}
+.art{position:absolute;inset:0 0 0 auto;z-index:-1;width:76%;height:100%;object-fit:cover;object-position:70% 0;-webkit-mask-image:linear-gradient(90deg,#0000 0,#0002 14%,#0007 28%,#000d 42%,#000 56%);mask-image:linear-gradient(90deg,#0000 0,#0002 14%,#0007 28%,#000d 42%,#000 56%)}
+.hero h1 img{width:min(540px,100%);margin-left:-8px}
+.hero p{max-width:25em;margin:22px 0 34px;font-size:19px;text-wrap:pretty}
+.hero .btn{padding:18px 58px;font-size:20px}
+.hero small{margin-top:24px;font-size:15px;color:var(--mute)}
+
+/* 예고편 */
+.play{position:relative;display:block;width:min(1080px,100%);aspect-ratio:16/9;margin:44px auto 0;background:#000;overflow:hidden}
+.play img,.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+button.play::after{content:"";position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#0c0d10d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M37 29v34l28-17z' fill='%23e6c78d'/%3E%3C/svg%3E");box-shadow:0 0 0 2px #e6c78d}
+button.play:hover::after{background-color:#3a2f1b}
+.more{display:inline-block;margin-top:22px;padding:8px 0;color:var(--gold)}
+
+/* 작은 그림을 누르면 큰 그림이 바뀌는 화면 */
+.show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t s" "n s" "k s";grid-template-rows:auto 1fr auto;column-gap:clamp(32px,5vw,80px);align-items:start}
+.show.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"s t" "s n" "s k"}
+.show>.t{grid-area:t}
+.stage{grid-area:s;display:block;background:#000;overflow:hidden}
+.stage img{width:100%;aspect-ratio:1314/972;object-fit:cover}
+.sea .stage img{aspect-ratio:8/5}
+.now{grid-area:n;padding:34px 0 28px;min-height:150px}
+.now h3{font-size:26px;color:var(--gold)}
+.now p{margin-top:4px;color:var(--mute)}
+.keys{grid-area:k;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;width:100%}
+.keys button{text-align:center;font-weight:500;font-size:15.5px;line-height:1.4;color:var(--mute)}
+.keys img{width:100%;aspect-ratio:8/5;object-fit:cover;margin-bottom:8px;opacity:.7}
+.keys button:hover img,.keys [aria-pressed=true] img{opacity:1}
+.keys [aria-pressed=true]{color:var(--text);font-weight:700}
+.keys [aria-pressed=true] img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.sea .keys,.duel .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spirit .now,.spirit .keys{grid-area:auto}
+.spirit .now{width:min(440px,100%);padding:30px 0 0;min-height:174px}
+.spirit .now a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--gold)}
+.spirit .lead{max-width:25em}
+.spirit .keys{grid-template-columns:repeat(5,minmax(0,1fr));width:min(600px,100%);margin-top:26px}
+
+/* 원작과 HD 비교: 선 왼쪽이 원작 */
+.cmp{--x:50%;position:relative;aspect-ratio:3/2}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+.cmp .a{image-rendering:pixelated;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp b{position:absolute;top:14px;left:14px;padding:3px 14px;background:#0c0d10d9;color:#fff;font-size:15px;font-weight:700}
+.cmp b+b{left:auto;right:14px;background:#d2ae6d;color:#14110a}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%2314110a' stroke-width='3'%3E%3Cpath d='M19 15l-9 9 9 9M29 15l9 9-9 9'/%3E%3C/svg%3E");box-shadow:0 2px 10px #0008}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:focus-within{outline:2px solid var(--gold);outline-offset:4px}
+
+/* 효과음 들어 보기 */
+.snd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.snd div{padding:26px 16px 24px;background:#fff;border-top:3px solid var(--gold)}
+.snd p{display:flex;gap:10px;margin-top:16px}
+.snd button{flex:1 1 auto;white-space:nowrap;padding:11px 6px;border:1px solid #b9b3a5;font-weight:700;font-size:16px;line-height:1.4}
+.snd button::before{content:"";display:inline-block;margin-right:8px;border:6px solid transparent;border-left:10px solid;border-right:0}
+.snd button+button{background:#d2ae6d;border-color:#d2ae6d;color:#14110a}
+.snd button:hover{border-color:#14161b}
+.snd .on{box-shadow:0 0 0 3px #14161b}
+
+/* 위로·아래로 */
+.jump{position:fixed;right:18px;bottom:18px;z-index:4;display:grid;gap:8px}
+.jump button{display:grid;place-items:center;width:46px;height:46px;background:#0c0d10e0;border:1px solid #d2ae6d;border-radius:50%}
+.jump button:hover{background:#3a2f1b}
+.jump svg{width:24px;fill:none;stroke:#e6c78d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 카드 */
+.short{margin-top:72px}
+.short h3{font-size:26px;color:var(--gold)}
+.short p{margin-top:4px;color:var(--mute)}
+.short>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:26px}
+.short dl,.short dd{margin:0}
+.short dt{padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
+.short dd{margin-top:12px;font-size:16px;color:var(--mute);display:flex;align-items:center}
+.short dd span{flex:none;min-width:116px}
+.short kbd{display:inline-block;min-width:36px;text-align:center;padding:2px 10px;border:1px solid #4a4e57;border-bottom-width:3px;border-radius:5px;background:var(--bg2);color:var(--text);font-family:inherit;font-weight:500;font-size:15px;line-height:1.6;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;margin-top:52px}
+.cards a{display:block;overflow:hidden;background:#000}
+.cards img{width:100%;aspect-ratio:8/5;object-fit:cover;transition:transform .35s}
+.cards a:hover img{transform:scale(1.04)}
+.cards h3{margin-top:18px}
+.cards p{margin-top:4px;font-size:16px;line-height:1.65;color:var(--mute);text-wrap:pretty}
+.cards.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+.five figure{grid-column:span 2}
+.five figure:nth-child(-n+2){grid-column:span 3}
+
+/* 초상화·업데이트 내역 */
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:36px}
+.pick button{padding:8px 2px;border-bottom:3px solid transparent;color:var(--mute);font-weight:500;font-size:18px}
+.pick button:hover{color:var(--text)}
+.pick [aria-pressed=true]{color:var(--text);font-weight:700;border-color:var(--gold)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px;text-align:center}
+.four i{display:block;aspect-ratio:4/5;background-size:600% 200%;background-color:#000}
+.four .px{image-rendering:pixelated}
+.four h3{margin-top:14px}
+.four p{color:var(--mute);font-size:16px}
+.edit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+.edit h3{font-size:30px;font-weight:900}
+.edit p{margin-top:10px;color:var(--mute)}
+.edit .cards{display:block;margin:0}
+.edit figcaption{display:none}
+.list{columns:4;column-gap:32px;max-width:1080px;margin:36px auto 0;text-align:left;min-height:190px}
+.list li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+/* 내려받기 */
+.down{isolation:isolate;overflow:hidden}
+.down>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.down::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0d10cc,#0c0d1099 30%,#0c0d10 78%)}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:48px}
+.ed>div{display:flex;flex-direction:column;align-items:center;padding:44px 34px 48px;background:#15171bf2;border-top:4px solid var(--gold);text-align:center}
+.ed h3{font-size:32px;font-weight:900}
+.ed p{margin-top:6px;max-width:24em;color:var(--mute)}
+.ed ul{flex:1;margin:22px 0 32px}
+.ed li{padding:3px 0;font-size:16px}
+.ed .get{display:flex;flex-direction:column;align-items:center;width:min(340px,100%)}
+.ed .btn{width:100%}
+.up{display:flex;white-space:nowrap;align-items:center;gap:10px;min-height:24px;margin-top:16px;font-size:16px;font-weight:500;line-height:24px;color:#f0d8a4;font-variant-numeric:tabular-nums}
+.up b{padding:0 10px;border-radius:3px;background:#a8322a;color:#fff;font-size:13px;font-weight:700;letter-spacing:.03em}
+.ed .mov{grid-column:1/-1;flex-direction:row;justify-content:space-between;gap:28px;padding:30px 38px 32px;text-align:left}
+.ed .mov h3{font-size:26px}
+.ed .mov p{max-width:none}
+.ed small{font-weight:500;font-size:15px;margin-left:10px}
+.chk{margin-top:28px;padding:40px 38px 14px;background:#15171bf2;border-top:4px solid var(--gold);text-align:center}
+.chk h3{font-size:26px;font-weight:900}
+.chk>p{margin:6px auto 0;max-width:44em;color:var(--mute);text-wrap:balance}
+.drop{position:relative;display:grid;gap:2px;margin-top:24px;padding:34px 18px;border:2px dashed #8d7a54;cursor:pointer}
+.drop:hover,.drop.over{background:#d2ae6d1f;border-color:#e6c78d}
+.drop:focus-within{outline:2px solid var(--gold);outline-offset:4px}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop b{font-size:19px}
+.drop span{color:var(--mute);font-size:16px}
+.chk .safe{margin-top:16px}
+.safe b{color:#f0d8a4}
+.chk progress{display:block;width:100%;height:10px;margin-top:22px;accent-color:#d2ae6d}
+.chk progress[hidden]{display:none}
+.res:not(:empty){margin-top:20px;padding:18px 20px;border-left:5px solid #8d7a54;background:#0c0d10;text-align:left}
+.res b{display:block;font-size:20px}
+.res.ok{border-color:#4fae6b}.res.ok b{color:#7fd899}
+.res.bad{border-color:#d0463a}.res.bad b{color:#ff9287}
+.chk details{margin-top:26px;border:0;border-top:1px solid var(--line);text-align:left}
+.chk details p{padding:0 0 12px}
+.chk dl{margin:0 0 20px}
+.chk dt{margin-top:8px;font-weight:700}
+.chk dd{margin:0;font:15px/1.6 Consolas,monospace;color:#f0d8a4;overflow-wrap:anywhere;user-select:all}
+.spec{width:100%;margin-top:64px;border-collapse:collapse;table-layout:fixed;background:#15171b}
+.spec caption{padding-bottom:18px;font-size:26px;font-weight:900}
+.spec th,.spec td{padding:13px 18px;border:1px solid #373a41;text-align:center}
+.spec thead th{background:#24272d;color:var(--gold)}
+.spec thead small{margin-left:8px;font-weight:400;font-size:15px;color:var(--mute)}
+.spec tbody th{background:#1b1e23;font-weight:400;color:var(--mute)}
+.spec th:first-child{width:26%}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px;counter-reset:n}
+.steps li{counter-increment:n;padding-top:18px;border-top:3px solid var(--gold)}
+.steps h3::before{content:counter(n) ". ";color:var(--gold)}
+.steps p{margin-top:4px;color:var(--mute)}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px clamp(32px,5vw,80px)}
+.qa h2{font-size:clamp(30px,3.2vw,42px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:26px;line-height:1.1;color:var(--gold)}
+details[open] summary::after{content:"−"}
+summary:hover{color:var(--gold)}
+details p{padding:0 40px 22px 0;color:var(--mute)}
+details a{display:inline-block;padding:4px 0;color:var(--gold)}
+code{font:15px Consolas,monospace;color:var(--text)}
+
+footer{background:#08090b;padding:48px 0 60px;color:var(--mute);font-size:15px}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px clamp(30px,6vw,96px)}
+footer .site{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:14px;font-size:16px}
+footer .site a{padding:8px 0;color:var(--text)}
+footer time{display:inline-block;min-width:7.5em}
+footer p+p{margin-top:10px}
+
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#08090bf5;color:#f4f2ec}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img:not([src]){visibility:hidden}
+dialog img{width:100%;height:100%;object-fit:contain;padding:18px 18px 0}
+dialog div{display:flex;align-items:center;justify-content:center;gap:10px 34px;padding:10px 18px 16px}
+dialog div b{min-width:9em;text-align:center;font-size:19px}
+dialog button{padding:10px 14px;color:#d2ae6d}
+
+@media(max-width:900px){
+ header nav{display:none}
+ .news{font-size:clamp(14px,4.3vw,17px);gap:10px}
+ .show,.show.flip{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "n" "k"}
+ .stage{margin-top:30px}
+ .now{min-height:0;padding:22px 0 24px}
+ .cards,.cards.five,.short>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .five figure,.five figure:nth-child(-n+2){grid-column:auto}
+ .five figure:first-child{grid-column:1/-1}
+ .edit,.steps,.qa,footer .in{grid-template-columns:minmax(0,1fr)}
+ .list{columns:3}
+ .snd{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .full>.in{min-height:0;align-content:end;padding:min(74vw,460px) 0 64px}
+ .art{inset:0 0 auto;width:100%;height:min(96vw,600px);-webkit-mask-image:linear-gradient(#000 50%,#0000);mask-image:linear-gradient(#000 50%,#0000)}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .in,header .in{width:calc(100% - 36px)}
+ .cards,.cards.five{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}
+ .short{margin-top:52px}
+ .short>div{grid-template-columns:minmax(0,1fr);gap:30px}
+ .hero p{margin:16px 0 28px;font-size:17px}
+ .snd{gap:12px;margin-top:32px}
+ .snd div{padding:18px 12px 16px}
+ .snd p{flex-direction:column}
+ .jump{right:10px;bottom:12px}
+ .jump button{width:42px;height:42px}
+ footer{padding-bottom:120px}
+ .btn,.hero .btn{padding-inline:20px}
+ .hero .btn{width:100%}
+ .keys{gap:14px 10px}
+ .keys button{font-size:15px}
+ .spirit .keys{gap:10px 8px}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .four p{font-size:15px}
+ .pick{gap:2px 20px}
+ .list{columns:2;column-gap:18px}
+ .list li{font-size:15px}
+ .ed{grid-template-columns:minmax(0,1fr)}
+ .ed>div{padding:34px 20px 38px}
+ .chk{padding:32px 18px 8px}
+ .drop{padding:28px 12px}
+ .drop b{font-size:17px}
+ .ed .mov{flex-direction:column;padding:30px 20px 34px;text-align:center}
+ .spec thead small{display:block;margin:0}
+ .spec th,.spec td{padding:11px 6px;font-size:16px}
+ button.play::after{width:68px;height:68px}
+ dialog div{gap:0 8px}
+ dialog div b{min-width:0;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards img{transition:none}}
+</style>
+</head>
+<body id="top">
+<a class="news" href="#down"><b>New Update Available</b><span>2026.1225.0441</span></a>
+<header><div class="in">
+ <b><a href="#top">삼국지 V 황금판</a></b>
+ <nav aria-label="주요 항목"><a href="#hd">HD 화면</a><a href="#battle">전투</a><a href="#spirit">영물</a><a href="#duel">일기토</a><a href="#face">초상화</a><a href="#world">천하</a><a href="#all">업데이트 내역</a><a href="#how">설치</a></nav>
+ <a class="btn" href="#down">내려받기</a>
+</div></header>
+
+<main>
+<section class="full hero">
+ <img class="art" src="img/art_hwang.webp" alt="" width="1680" height="1275" fetchpriority="high">
+ <div class="in">
+  <h1><img src="img/logo.webp" alt="삼국지 V 황금판 COMPLETE EDITION" width="1060" height="387"></h1>
+  <p>삼국지 V 황금판 2.5 한글패치를 바탕으로 화면을 고해상도로 새로 그리고, 새 기능을 더한 팬 패치입니다.</p>
+  <a class="btn" href="#down">무료로 내려받기</a>
+  <small>지원OS: Windows 7, 8, 10, 11</small>
+ </div>
+</section>
+
+<section id="video" class="mid" style="background:var(--bg2)"><div class="in">
+ <h2 id="vt"></h2>
+ <button class="play" id="play" type="button"></button>
+ <a class="more" href="https://www.youtube.com/@KunsClassicGameStudio" target="_blank" rel="noopener">유튜브에서 다른 영상 보기</a>
+</div></section>
+
+<section id="hd" class="light"><div class="in show" id="cmp">
+ <div class="t"><h2>HD로 새로 그린 화면</h2><p class="lead">전략 지도의 사계절, 전투맵 47곳, 사건 그림을 HD로 새로 그렸습니다. 가운데 선을 좌우로 움직이면 원작과 비교할 수 있습니다.</p></div>
+ <div class="stage cmp"><img class="b" alt="" width="1200" height="800"><img class="a" alt="" width="480" height="320"><b>원작</b><b>HD</b><i></i><input type="range" min="0" max="100" value="50" step=".1" aria-label="원작과 HD 비교 위치"></div>
+ <div class="now" aria-live="polite"></div><div class="keys"></div>
+</div></section>
+
+<section id="battle"><div class="in show" data-show="pok|폭룡|조운의 고유특기입니다.
+jeon|전룡|관우의 고유특기입니다.
+yeol|열궁|황충의 고유특기입니다.
+un|운석|사마의의 광역공격기입니다. 비가 오지 않을 때 씁니다.
+noe|뇌광|제갈량의 광역공격기입니다. 비가 올 때 씁니다.
+dae|대사체|주유의 광역공격기입니다. 비가 오지 않을 때 씁니다.">
+ <div class="t"><h2>고유특기와 광역공격기</h2><p class="lead">장수 25명에게 자기만의 고유특기가 있습니다. 제갈량, 주유, 육손, 사마의는 적 여러 부대를 한꺼번에 치는 광역공격기도 씁니다.</p></div>
+</div></section>
+
+<section class="light"><div class="in">
+ <h2 class="mid">전투</h2>
+ <div class="cards" data-cards="naval|수상전|물 위에서는 배를 타고 싸웁니다. 충파로 적함의 내구도를 깎고 불화살을 쏴서 함선에 불을 붙이고 상대 배로 건너가 백병전을 벌입니다.
+fog|전장 안개와 척후|시야 밖의 적은 보이지 않습니다. 척후를 보내 먼 곳을 살핍니다.
+saryeok|각성기|병력이 30% 아래로 줄어든 맹장이 필살기를 씁니다. 공격할 때는 사력돌파, 공격받을 때는 결사항전입니다.
+form|진형 숙련|같은 진형을 쓸수록 진형 숙련도가 늘고 공격과 방어가 올라갑니다.
+quick|빠른전투|전투를 컴퓨터에 맡겨 빠르게 끝냅니다. 결과를 보고 되돌릴 수도 있습니다.
+ai|컴퓨터 인공지능|중급과 상급에서는 더 적극적으로 쳐들어옵니다. 성과 군량고도 노립니다."></div>
+</div></section>
+
+<section id="spirit" class="full spirit">
+ <img class="art" id="spart" src="img/art_yong.webp" alt="" loading="lazy" width="1680" height="1275">
+ <div class="in">
+  <h2>영물</h2>
+  <p class="lead">여러 도시에 숨은 사신의 증표를 모아 제사를 올리면 영물이 나타나 장수에게 특기를 내려 줍니다.</p>
+  <div class="now" id="spnow" aria-live="polite"></div>
+  <div class="keys" id="spkeys"></div>
+ </div>
+</section>
+
+<section id="duel"><div class="in show flip duel" data-show="duel|조운의 폭룡|일기토에서도 고유특기가 나옵니다.
+bir|여포의 비룡|일기토에서도 고유특기가 나옵니다.
+ban|여포의 반격|상대의 필살을 받아쳐 반격합니다.
+vs|여포 대 조운|일기토 모드에서는 장수를 선택해 일기토만 즐길 수 있습니다.">
+ <div class="t"><h2>일기토</h2><p class="lead">상대의 필살을 받아쳐 반격하고, 도망가다가 칼을 피하기도 합니다.</p></div>
+</div></section>
+
+<section id="face" class="light"><div class="in">
+ <div class="mid"><h2>초상화 네 가지</h2>
+ <p class="lead">원작 장수 733명과 추가 무장 347명의 얼굴을 모두 새로 그렸습니다. HD 판은 모든 초상화, 클래식판은 클래식1과 클래식2 가운데 선택합니다.</p></div>
+ <div class="pick" id="who" role="group" aria-label="장수 선택"></div>
+ <div class="four" id="four"></div>
+ <div class="edit">
+  <div class="cards" data-cards="fedit|얼굴 편집|"></div>
+  <div><h3>얼굴 편집</h3><p>PC에 있는 그림을 불러와 장수 얼굴로 쓸 수 있습니다. 위치와 크기, 밝기와 색을 맞추고 정보 창, 전장, 컷인에서 어떻게 보이는지 미리 봅니다.</p></div>
+ </div>
+</div></section>
+
+<section id="world"><div class="in show sea" data-show="sea0|봄|꽃잎이 날립니다.
+sea1|여름|햇살이 비칩니다.
+sea2|가을|단풍이 떨어집니다.
+sea3|겨울|눈이 내립니다.">
+ <div class="t"><h2>사계절이 흐르는 천하</h2><p class="lead">전략 지도를 새로 그렸고, 계절마다 색이 바뀝니다.</p></div>
+</div></section>
+
+<section class="light"><div class="in">
+ <div class="mid"><h2>군주와 장수</h2><p class="lead">PK에만 있던 역사 이벤트 15개도 넣었습니다.</p></div>
+ <div class="cards five" data-cards="wed|연애와 혼인|장수끼리 연인이 되고 혼례를 올립니다. 자식은 자라서 장수가 됩니다.
+emp|천자와 즉위|천자를 받들어 칙명을 내리고, 조건을 갖추면 왕이나 황제에 오릅니다.
+ally|혼인 동맹|일족의 여자 장수를 다른 군주에게 시집보내 동맹을 맺습니다.
+swap|투옥과 포로 교환|사로잡은 장수를 가두고 등용하거나, 다른 세력과 포로를 맞바꾸거나 몸값을 주고받습니다.
+fish|낚시|바다, 강, 호수에서 물고기를 낚아 어보를 채우고 장수에게 하사합니다."></div>
+</div></section>
+
+<section><div class="in show flip" data-show="tset|시작 설정|영물, 연인, 전장 안개, 특기 개방 등을 켜거나 끄고 시작합니다.
+name|이름 입력|신무장, 보물, 자식의 이름을 키보드로 입력합니다.
+auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니다.">
+ <div class="t"><h2>설정과 편의</h2><p class="lead">게임 창의 테두리를 마우스로 끌면 창을 원하는 크기로 늘이거나 줄일 수 있습니다. 게임 화면도 창 크기에 맞춰 함께 커지고 작아집니다.</p></div>
+</div>
+<div class="in short">
+ <h3>단축키</h3>
+ <p>전략 지도에서 궁정창의 메뉴와 명령을 키보드로 선택할 수 있습니다.</p>
+ <div>
+  <dl><dt>궁정창 위쪽 메뉴</dt><dd><span><kbd>1</kbd></span>이동</dd><dd><span><kbd>2</kbd></span>전쟁</dd><dd><span><kbd>3</kbd></span>군주</dd><dd><span><kbd>4</kbd></span>담당</dd><dd><span><kbd>5</kbd></span>정보</dd><dd><span><kbd>6</kbd></span>기능</dd><dd><span><kbd>0</kbd></span>휴양</dd></dl>
+  <dl><dt>궁정창 명령</dt><dd><span><kbd>Insert</kbd></span>외교</dd><dd><span><kbd>Home</kbd></span>계략</dd><dd><span><kbd>PageUp</kbd></span>특수</dd><dd><span><kbd>Delete</kbd></span>군사</dd><dd><span><kbd>End</kbd></span>인사</dd><dd><span><kbd>PageDown</kbd></span>내정</dd></dl>
+  <dl><dt>하위 메뉴</dt><dd><span><kbd>1 ~ 9</kbd></span>1부터 순서대로</dd><dd><span><kbd>0</kbd></span>열 번째</dd><dd><span><kbd>+</kbd></span>닫기</dd><dd><span><kbd>ESC</kbd></span>닫기</dd></dl>
+  <dl><dt>YES / NO 창</dt><dd><span><kbd>Enter</kbd></span>YES</dd><dd><span><kbd>+</kbd></span>NO</dd></dl>
+ </div>
+</div>
+</section>
+
+<section id="sound" class="light"><div class="in mid">
+ <h2>배경음악과 효과음</h2>
+ <p class="lead">배경음악을 더 좋은 음질로 교체하고, 효과음도 새로 다듬었습니다. 게임 설정의 [효과음향]에서 원본으로 변경할 수 있습니다.</p>
+ <div class="snd" id="snd"></div>
+</div></section>
+
+<section id="all" class="mid" style="background:var(--bg2)"><div class="in">
+ <h2>업데이트 내역</h2>
+ <div class="pick" id="cat" role="group" aria-label="분류 선택"></div>
+ <ul class="list" id="list"></ul>
+</div></section>
+
+<section id="down" class="down">
+ <img src="img/title.webp" alt="" loading="lazy" width="1600" height="1184">
+ <div class="in">
+ <div class="mid"><h2>내려받기</h2><p class="lead">게임 규칙과 새 기능은 두 판이 같고, 세이브도 서로 옮겨 쓸 수 있습니다.</p></div>
+ <div class="ed">
+  <div>
+   <h3>HD 판</h3>
+   <p>처음 하시거나 최신 PC, 큰 모니터를 쓰신다면 이 판을 권합니다.</p>
+   <ul><li>새로 그린 고해상도 화면, 4K 모니터 지원</li><li>모든 초상화</li><li>클래식판 실행 파일도 함께 들어 있음</li></ul>
+   <div class="get"><a class="btn" data-dl="hd" target="_blank" rel="noopener">HD 판 내려받기<small>1.97GB</small></a><time class="up"></time></div>
+  </div>
+  <div>
+   <h3>클래식판</h3>
+   <p>옛 도트 느낌이 좋거나 PC 성능이 낮다면 이 판이 가볍습니다.</p>
+   <ul><li>원래 그림을 선명하게 확대</li><li>초상화 클래식1, 클래식2</li></ul>
+   <div class="get"><a class="btn" data-dl="std" target="_blank" rel="noopener">클래식판 내려받기<small>860MB</small></a><time class="up"></time></div>
+  </div>
+  <div class="mov">
+   <div><h3>오프닝 영상</h3><p>두 판에 함께 쓰는 영상입니다. 받지 않으면 오프닝 대신 짧은 로고가 나옵니다. 엔딩 영상은 두 판에 이미 들어 있습니다.</p></div>
+   <div class="get"><a class="btn" data-dl="movie" target="_blank" rel="noopener">영상 내려받기<small>277MB</small></a><time class="up"></time></div>
+  </div>
+ </div>
+ <div class="chk" id="check">
+  <h3>받은 파일 확인하기</h3>
+  <p>받은 압축 파일이 이 홈페이지에 올린 파일과 똑같은지 확인합니다. 누군가 고친 파일이나 받다가 깨진 파일을 찾아낼 수 있습니다.</p>
+  <label class="drop"><input type="file" accept=".zip"><b>압축 파일을 여기에 끌어다 놓으세요</b><span>눌러서 선택해도 됩니다</span></label>
+  <p class="safe"><b>파일은 업로드되지 않습니다.</b> 지금 쓰시는 PC 안에서만 확인하며, 파일을 인터넷으로 보내지 않습니다.</p>
+  <progress max="1" value="0" aria-label="확인 진행" hidden></progress>
+  <div class="res" role="status"></div>
+  <details><summary>해시(SHA-256)를 직접 비교하기</summary>
+   <p>압축 파일이 있는 폴더의 주소창에 <code>cmd</code>를 입력하고 Enter를 누릅니다. 검은 창이 나오면 아래처럼 입력합니다. 파일 이름은 받은 파일에 맞게 적어 주세요.</p>
+   <p><code>certutil -hashfile SAM5GOLD_CE_HD_1.0.zip SHA256</code></p>
+   <p>나온 글자가 아래와 모두 같으면 정상 파일입니다.</p>
+   <dl id="sums"><dt>파일 정보를 읽는 중입니다</dt></dl>
+  </details>
+ </div>
+ <table class="spec">
+  <caption>권장 스펙</caption>
+  <thead><tr><th scope="col">항목</th><th scope="col">최소사항<small>클래식판</small></th><th scope="col">권장사항<small>HD 판</small></th></tr></thead>
+  <tbody>
+   <tr><th scope="row">운영체제</th><td>Windows 7</td><td>Windows 10, 11</td></tr>
+   <tr><th scope="row">CPU</th><td>듀얼코어</td><td>쿼드코어 이상</td></tr>
+   <tr><th scope="row">메모리</th><td>2GB</td><td>8GB 이상</td></tr>
+   <tr><th scope="row">그래픽</th><td>내장 그래픽</td><td>내장 그래픽</td></tr>
+   <tr><th scope="row">화면 해상도</th><td>1024 x 768</td><td>1920 x 1080 이상</td></tr>
+   <tr><th scope="row">저장 공간</th><td>1.5GB</td><td>4GB</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="how" class="light"><div class="in">
+ <h2 class="mid">설치 방법</h2>
+ <ol class="steps">
+  <li><h3>압축 파일을 받습니다</h3><p>위에서 HD 판이나 클래식판을 선택합니다. 오프닝을 보시려면 영상도 받습니다.</p></li>
+  <li><h3>폴더에 풉니다</h3><p>반디집 등으로 풀어 주세요. 다른 패치는 필요 없습니다.</p></li>
+  <li><h3>오프닝 영상을 넣습니다</h3><p>영상 압축 파일에 든 <code>OPEN.mp4</code>를 실행 파일이 있는 폴더에 넣고, 같은 이름의 파일을 덮어씁니다.</p></li>
+  <li><h3>실행 파일을 켭니다</h3><p>HD 판은 <code>SAM5GOLD_CE_HD.exe</code>, 클래식판은 <code>SAM5GOLD_CE_CLASSIC.exe</code>입니다.</p></li>
+ </ol>
+</div></section>
+
+<section><div class="in qa">
+ <h2>자주 묻는 질문</h2>
+ <div>
+  <details><summary>백신에서 트로이목마라고 나옵니다</summary><p>원래 게임의 실행 파일을 고쳐서 만든 패치이고 제작자 서명이 없어서, 백신이 의심스러운 파일로 잘못 판단할 수 있습니다. 게임에는 인터넷으로 정보를 보내는 기능이 없습니다.</p><p>이 홈페이지에서 받은 파일이라면 백신은 끄지 말고 게임 폴더만 검사 예외로 등록해 주세요. 이미 지워진 실행 파일은 백신의 검역소에서 복원하거나 압축을 다시 풀면 됩니다. 다른 곳에서 받은 파일은 실행하지 말고 지워 주세요.</p><p>받은 파일이 홈페이지의 파일과 똑같은지는 <a href="#check">받은 파일 확인하기</a>에서 확인할 수 있습니다.</p><p>그래도 걱정되시면 백신 이름과 화면에 나온 진단 이름을 <a href="https://blog.naver.com/dkaien777/224529375471" target="_blank" rel="noopener">네이버 블로그</a>에 남겨 주세요.</p></details>
+  <details><summary>HD 판이 느리거나 화면이 이상합니다</summary><p>HD 판 폴더에 함께 든 <code>SAM5GOLD_CE_CLASSIC.exe</code>로 실행해 보세요. 세이브는 그대로 이어집니다.</p></details>
+  <details><summary>창 크기나 전체 화면은 어떻게 변경하나요</summary><p>창 테두리를 마우스로 끌면 크기를 자유롭게 변경할 수 있습니다. Alt+Enter나 F11을 누르면 창 모드와 전체 화면이 바뀝니다. 정해진 창 크기와 확대 방식은 메뉴 [화면]에서 선택합니다.</p></details>
+  <details><summary>휴대폰에서도 할 수 있나요</summary><p>휴대폰에서 직접 시험해 보지 않아 확실하게 말씀드리기는 어렵습니다. 다만 안드로이드 기기라면 Winlator(윈레이터)처럼 윈도우 프로그램을 실행해 주는 앱으로 할 수 있을 것으로 보입니다. HD 판보다 가벼운 클래식판을 먼저 실행해 보세요. 기기에 따라 느리거나 실행되지 않을 수 있습니다.</p></details>
+  <details><summary>세이브를 다른 PC로 옮기고 싶습니다</summary><p>게임 폴더 안 <code>SAVE</code> 폴더의 <code>SAVEDATA.S5</code>, <code>AUTOSAVE.S5</code>, <code>SAVEEXT.S5</code> 세 파일을 복사하면 됩니다. 보물 정보 등록, 신무장, 장수 정보 편집을 썼다면 <code>ITEMEX.S5</code>, <code>ITEMORG.S5</code>, <code>NBDATA.S5</code>, <code>GENEDIT.S5</code>도 함께 복사하세요. 장수 얼굴 편집을 썼다면 <code>IMG\USER</code> 폴더도 통째로 복사하세요.</p></details>
+  <details><summary>예전 황금판 세이브도 불러올 수 있나요</summary><p>네, 불러올 수 있습니다. 다만 추가 무장은 새로 시작한 게임부터 나옵니다.</p></details>
+  <details><summary>새 기능을 끄고 원작처럼 할 수 있나요</summary><p>영물, 연인, 전장 시야와 안개, 특기 개방, 장수 수명 등은 새 게임 설정 화면에서 선택합니다. 대부분은 게임 중 [기능] - [환경] 창에서도 변경할 수 있습니다.</p></details>
+  <details><summary>버그를 찾았습니다</summary><p><a href="https://blog.naver.com/dkaien777/224529375471" target="_blank" rel="noopener">네이버 블로그</a>에 남겨 주세요. 어떤 판인지, 무엇을 하던 중이었는지 함께 적어 주시면 찾기 쉽습니다.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+ <div>
+  <p class="site"><a href="https://www.youtube.com/@KunsClassicGameStudio" target="_blank" rel="noopener">유튜브</a><a href="https://blog.naver.com/dkaien777" target="_blank" rel="noopener">네이버 블로그</a><a href="https://dkaien777.tistory.com" target="_blank" rel="noopener">티스토리</a></p>
+  <ul><li><time datetime="2014-06-08">2014년 6월</time>황금판 1.6 한글판 공개</li><li><time datetime="2016-01-16">2016년 1월</time>황금판 2.5 한글판 공개</li><li><time datetime="2026-12-24">2026년 12월</time>COMPLETE EDITION 공개</li></ul>
+ </div>
+ <div>
+  <p>팬이 만든 비공식 패치입니다. KOEI TECMO와 관련이 없으며, 원본 게임의 저작권은 KOEI TECMO에 있습니다.</p>
+  <p>개인이 즐기는 용도로만 사용해 주세요. 영리 목적의 사용과 다른 사이트에 파일을 다시 올리는 것은 금지합니다. 사용하면서 생긴 문제에 대해 제작자는 책임을 지지 않습니다.</p>
+  <p>2014~2026 Patched by Kun's Classic Game Studio</p>
+ </div>
+</div></footer>
+
+<div class="jump"><button type="button" data-to="0" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" data-to="1" aria-label="맨 아래로" title="맨 아래로"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+
+<dialog id="big" aria-label="게임 화면 크게 보기"><img alt=""><div><button type="button" data-go="-1">이전</button><b></b><button type="button" data-go="1">다음</button><button type="button" data-go="0">닫기</button></div></dialog>
+
+<script>
+{
+// 새 버전을 올릴 때는 아래 줄의 파일 이름만 고칩니다.
+const DL={hd:'SAM5GOLD_CE_HD_1.0.zip',std:'SAM5GOLD_CE_CLASSIC_1.0.zip',movie:'SAM5GOLD_CE_MOVIE_1.0.zip'};
+// 영상을 바꿀 때는 유튜브 주소 끝의 11글자와 제목을 고칩니다.
+const VIDEO='NKci9PeiPJs',VIDEO_TITLE='최종 예고편';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(const a of $$('[data-dl]'))a.href='https://github.com/kun77777/sam5goldce/releases/latest/download/'+DL[a.dataset.dl];
+
+/* 깃허브에 파일을 올린 시각과 크기를 읽어 내려받기 단추에 적습니다. 못 읽으면 지난번에 읽은 값을 쓰고, 그것도 없으면 시각을 비워 둡니다. */
+const ver=d=>new Date(Date.parse(d)+9*36e5).toISOString().replace(/\D/g,'').replace(/^(....)(....)(....).*/,'$1.$2.$3');
+const files=list=>{for(const a of $$('[data-dl]')){
+ const f=list.find(x=>x.name===DL[a.dataset.dl]);if(!f)continue;
+ const up=a.parentNode.querySelector('.up'),mb=f.size/1048576;
+ up.dateTime=f.updated_at;up.innerHTML='<b>Latest Version</b>'+ver(f.updated_at);
+ a.querySelector('small').textContent=mb<1000?Math.round(mb)+'MB':(mb/1024).toFixed(2)+'GB';
+}};
+// 올린 파일 정보. 깃허브를 읽지 못해도(같은 인터넷 주소에서 한 시간에 60번까지) 이 값으로 날짜, 용량, 해시가 나옵니다.
+// 새 압축 파일을 올리면 이 값도 새 파일에 맞게 고쳐서 index.html을 함께 올려 주세요.
+const KNOWN=[
+ {name:'SAM5GOLD_CE_HD_1.0.zip',size:2116485270,updated_at:'2026-12-25T21:21:11Z',sum:'2816eeeb667112d629d3308ecdcbedbe845327a08f7d3aa1b2220d7ce693647e'},
+ {name:'SAM5GOLD_CE_CLASSIC_1.0.zip',size:902124377,updated_at:'2026-12-25T21:21:01Z',sum:'fd37ff59653c4a90a09739a674c897d36615b62ceb25c571d8bbd595b82dc994'},
+ {name:'SAM5GOLD_CE_MOVIE_1.0.zip',size:290798062,updated_at:'2026-12-24T19:02:04Z',sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'}];
+let got={at:0,list:[]};
+try{const v=JSON.parse(localStorage.getItem('files'));if(Array.isArray(v))got.list=v;else if(v?.list)got=v}catch{}
+const load=max=>Date.now()-got.at<max?Promise.resolve(got.list):fetch('https://api.github.com/repos/kun77777/sam5goldce/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+ got={at:Date.now(),list:r.assets.map(({name,size,updated_at,digest})=>({name,size,updated_at,sum:(digest||'').replace('sha256:','')})).filter(f=>Object.values(DL).includes(f.name))};
+ try{localStorage.setItem('files',JSON.stringify(got))}catch{}
+ return got.list});
+const sums=list=>$('#sums').replaceChildren(...list.filter(f=>f.sum).flatMap(f=>['dt',f.name,'dd',f.sum].map((x,i,l)=>{if(!(i%2))return;const e=document.createElement(l[i-1]);e.textContent=i===1?x+' ('+ver(f.updated_at)+')':x;return e}).filter(Boolean)));
+// 적어 둔 값과 깃허브에서 읽은 값 가운데 파일마다 더 새로운 것을 씁니다.
+const best=()=>KNOWN.map(k=>[k,...got.list.filter(f=>f.name===k.name&&f.sum)].reduce((a,b)=>Date.parse(b.updated_at)>Date.parse(a.updated_at)?b:a));
+// 맨 위 알림: 세 파일 가운데 가장 새로 올린 것의 날짜와 시각
+const show=()=>{const l=best();files(l);sums(l);$('.news span').textContent=l.map(f=>ver(f.updated_at)).sort().at(-1)};
+show();load(12e4).then(show).catch(()=>{});
+
+/* 받은 파일 확인: PC 안에서 SHA-256을 계산해 깃허브가 알려 주는 값과 비교합니다. 파일은 어디로도 보내지 않습니다. */
+const work=()=>{
+ const K=new Int32Array(64),H=new Int32Array(8),W=new Int32Array(64),fr=x=>(x-Math.floor(x))*4294967296|0;
+ for(let p=2,n=0;n<64;p++){let q=2;while(q*q<=p&&p%q)q++;if(q*q>p){if(n<8)H[n]=fr(Math.sqrt(p));K[n++]=fr(Math.cbrt(p))}}
+ const run=(d,len)=>{for(let o=0;o<len;o+=64){
+  for(let i=0,j=o;i<16;i++,j+=4)W[i]=d[j]<<24|d[j+1]<<16|d[j+2]<<8|d[j+3];
+  for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=W[i-16]+((x>>>7|x<<25)^(x>>>18|x<<14)^x>>>3)+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^y>>>10)|0}
+  let a=H[0],b=H[1],c=H[2],e=H[3],f=H[4],g=H[5],h=H[6],k=H[7];
+  for(let i=0;i<64;i++){const t=k+((f>>>6|f<<26)^(f>>>11|f<<21)^(f>>>25|f<<7))+(f&g^~f&h)+K[i]+W[i]|0,u=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;k=h;h=g;g=f;f=e+t|0;e=c;c=b;b=a;a=t+u|0}
+  H[0]+=a;H[1]+=b;H[2]+=c;H[3]+=e;H[4]+=f;H[5]+=g;H[6]+=h;H[7]+=k}};
+ onmessage=async({data:f})=>{try{
+  const S=1<<23,get=o=>f.slice(o,o+S).arrayBuffer();let next=get(0);next.catch(()=>0);
+  for(let o=0;;o+=S){const d=new Uint8Array(await next),last=o+S>=f.size;if(!last){next=get(o+S);next.catch(()=>0)}
+   const n=d.length-d.length%64;run(d,n);
+   if(last){const m=d.length-n,z=new Uint8Array(m<56?64:128),v=new DataView(z.buffer);z.set(d.subarray(n));z[m]=128;v.setUint32(z.length-8,Math.floor(f.size/536870912));v.setUint32(z.length-4,f.size*8%4294967296);run(z,z.length);
+    return postMessage({sum:[...H].map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')})}
+   postMessage({at:(o+S)/f.size})}
+ }catch{postMessage({err:1})}}};
+const box=$('#check'),drop=box.querySelector('.drop'),pin=drop.querySelector('input'),bar=box.querySelector('progress'),res=box.querySelector('.res');let job,turn=0;
+const say=(c,t,p)=>{res.className='res '+c;const b=document.createElement('b'),q=document.createElement('p');b.textContent=t;q.textContent=p;res.replaceChildren(b,q)};
+const BAD='예전에 받은 파일이거나, 받다가 깨졌거나, 누군가 고친 파일일 수 있습니다. 실행하지 말고 이 홈페이지에서 다시 받아 주세요.';
+const check=async f=>{
+ const me=++turn;job?.terminate();bar.hidden=true;
+ if(!/\.zip$/i.test(f.name))return say('','압축 파일(zip)을 넣어 주세요','압축을 푼 뒤의 파일이나 폴더가 아니라, 받은 압축 파일 그대로 확인합니다.');
+ say('','확인하고 있습니다',f.name);
+ try{await load(15e3)}catch{}
+ const list=best();
+ if(me!==turn)return;
+ if(!list.some(x=>x.size===f.size))return say('bad','홈페이지의 최신 파일과 다릅니다',BAD);
+ bar.value=0;bar.hidden=false;
+ const url=URL.createObjectURL(new Blob(['('+work+')()'],{type:'text/javascript'}));job=new Worker(url);URL.revokeObjectURL(url);
+ const end=(...a)=>{job.terminate();bar.hidden=true;say(...a)};
+ job.onerror=()=>end('','확인하지 못했습니다','다른 브라우저로 다시 해 주세요.');
+ job.onmessage=({data:d})=>{if(me!==turn)return;if(d.at)return void(bar.value=d.at);
+  if(d.err)return end('','파일을 읽지 못했습니다','파일을 옮기거나 지웠는지 확인하고 다시 넣어 주세요.');
+  const g=list.find(x=>x.sum===d.sum);
+  g?end('ok','정상 파일입니다','홈페이지에 올린 '+g.name+' 파일과 똑같습니다. '+'Latest Version '+ver(g.updated_at)):end('bad','홈페이지의 최신 파일과 다릅니다',BAD)};
+ job.postMessage(f)};
+pin.onchange=()=>{if(pin.files[0])check(pin.files[0]);pin.value=''};
+addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();const on=drop.contains(e.target);drop.classList.toggle('over',on);if(!on)e.dataTransfer.dropEffect='none'});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('over')});
+addEventListener('drop',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&drop.contains(e.target))check(f)});
+
+/* 영상: 누르면 그 자리에서 재생합니다. 유튜브는 PC에 있는 파일에서는 재생을 막으므로 그때만 유튜브를 엽니다. */
+$('#vt').textContent=VIDEO_TITLE;
+const play=$('#play');play.setAttribute('aria-label',VIDEO_TITLE+' 재생');
+play.innerHTML='<img alt="" src="https://i.ytimg.com/vi/'+VIDEO+'/maxresdefault.jpg">';
+play.onclick=()=>{
+ if(location.protocol==='file:')return void window.open('https://www.youtube.com/watch?v='+VIDEO,'_blank','noopener');
+ const box=document.createElement('div');box.className='play';
+ box.innerHTML='<iframe title="'+VIDEO_TITLE+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+VIDEO+'?autoplay=1&rel=0"></iframe>';
+ play.replaceWith(box);box.firstChild.focus();
+};
+
+/* 게임 화면: 한 줄 = 그림 이름|제목|설명 */
+const rows=s=>s.split('\n').map(l=>l.split('|')),shots=[];
+const link=(n,t)=>{if(!shots.some(s=>s[0]===n))shots.push([n,t]);return 'href="img/full_'+n+'.webp" data-big="'+n+'"'};
+const tabs=(box,html,go,k)=>{box.innerHTML=html.map(h=>'<button type="button">'+h+'</button>').join('');const b=[...box.children],set=j=>{b.forEach((x,i)=>x.setAttribute('aria-pressed',i===j));go(j)};b.forEach((x,j)=>x.onclick=()=>set(j));set(k)};
+
+for(const box of $$('[data-show],[data-cards],#spkeys')){
+ if(box.dataset.cards){box.innerHTML=rows(box.dataset.cards).map(([n,t,p])=>`<figure><a ${link(n,t)}><img src="img/s_${n}.webp" alt="${t} 게임 화면" loading="lazy" width="960" height="600"></a><figcaption><h3>${t}</h3><p>${p}</p></figcaption></figure>`).join('');continue}
+ if(box.id==='spkeys'){
+  const SP=[['yong','청룡','용음','계략이 더 잘 통하고 피해가 커집니다. 비 오는 날 더 강합니다.','yong'],['ho','백호','호소','치명 확률이 오르고, 맞은 적이 혼란에 빠지기도 합니다.','ho'],['yeom','주작','염익','불 피해가 2배가 되고, 자기는 불에 다치지 않습니다.','yeom'],['gwi','현무','귀갑','받는 피해가 40% 줄고, 성과 관문에서는 60% 줄어듭니다.','gwi'],['cheon','황룡','천뢰','증표 넷을 모두 모은 군주만 부를 수 있습니다. 전투에서 한 번, 적의 모든 부대에 번개를 떨어뜨립니다.','cheon']];
+  SP.forEach(s=>link(s[4],s[1]+'의 '+s[2]));
+  tabs(box,SP.map(s=>`<img src="img/t_${s[0]}.webp" alt="" loading="lazy" width="320" height="200">${s[1]}`),j=>{const s=SP[j];$('#spart').src='img/art_'+s[0]+'.webp';$('#spnow').innerHTML=`<h3>${s[1]}의 ${s[2]}</h3><p>${s[3]}</p><a ${link(s[4],'')}>전투 화면 보기</a>`},0);continue}
+ const R=rows(box.dataset.show);R.forEach(r=>link(r[0],r[1]));
+ box.insertAdjacentHTML('beforeend','<a class="stage"><img alt="" loading="lazy" width="1314" height="972"></a><div class="now" aria-live="polite"></div><div class="keys"></div>');
+ const a=box.querySelector('.stage'),now=box.querySelector('.now');
+ tabs(box.querySelector('.keys'),R.map(r=>`<img src="img/s_${r[0]}.webp" alt="" loading="lazy" width="960" height="600">${r[1]}`),j=>{const [n,t,p]=R[j];a.href='img/full_'+n+'.webp';a.dataset.big=n;a.firstChild.src=a.href;a.firstChild.alt=t+' 게임 화면';now.innerHTML=`<h3>${t}</h3><p>${p}</p>`},0);
+}
+
+/* 원작과 HD 비교 */
+const CMP=rows(`map|전략 지도|산과 강, 길, 도시를 새로 그렸습니다. 계절마다 다른 그림이 나옵니다.
+mt|전투맵 - 산|바위산과 숲, 습지를 새로 그렸습니다.
+riv|전투맵 - 강|강과 다리, 풀밭을 새로 그렸습니다.
+ev14|사건 그림 - 삼고초려|유비가 제갈량을 찾아갑니다.
+ev16|사건 그림 - 연합군|제후들이 모여 맹세합니다.
+ev11|사건 그림 - 초선|옷의 무늬와 꽃까지 새로 그렸습니다.`),cmp=$('#cmp'),line=cmp.querySelector('input');
+line.oninput=()=>cmp.querySelector('.cmp').style.setProperty('--x',line.value+'%');
+tabs(cmp.querySelector('.keys'),CMP.map(c=>`<img src="img/cmp_${c[0]}_b.webp" alt="" loading="lazy" width="1200" height="800">${c[1].replace(' - ',' ').replace('사건 그림 ','')}`),j=>{const [n,t,p]=CMP[j],[b,a]=cmp.querySelectorAll('.cmp img');
+ b.src='img/cmp_'+n+'_b.webp';b.alt=t+' HD';a.src='img/cmp_'+n+'_a.webp';a.alt=t+' 원작';cmp.querySelector('.now').innerHTML=`<h3>${t}</h3><p>${p}</p>`},0);
+
+/* 효과음 들어 보기: a = 원본, b = 새 효과음 */
+const au=new Audio(),snd=$('#snd');au.preload='none';
+snd.innerHTML=[['gakin','칼 부딪치는 소리'],['yumiya','화살 소리'],['issei','함성'],['rakurai','벼락']].map(([n,t])=>`<div><h3>${t}</h3><p><button type="button" data-s="${n}_a" aria-label="${t} 원본 듣기">원본</button><button type="button" data-s="${n}_b" aria-label="${t} 새 효과음 듣기">새 효과음</button></p></div>`).join('');
+const off=()=>snd.querySelector('.on')?.classList.remove('on');au.onended=off;
+snd.onclick=e=>{const b=e.target.closest('button');if(!b)return;off();b.classList.add('on');au.src='snd/'+b.dataset.s+'.mp3';au.play().catch(off)};
+
+/* 위로·아래로 */
+for(const b of $$('.jump button'))b.onclick=()=>scrollTo({top:b.dataset.to==='1'?document.documentElement.scrollHeight:0});
+
+/* 초상화 */
+const WHO=['유비','관우','장비','조조','제갈량','여포','조운','마초','사마의','육손','하후돈','감녕'];
+const SET=[['hd1','HD1','webp','HD 판의 처음 값'],['hd2','HD2','webp','HD 판'],['c1','클래식1','webp','클래식판의 처음 값'],['c2','클래식2','png','클래식판. 8색 도트']];
+$('#four').innerHTML=SET.map(s=>`<figure><i role="img" class="${s[2]==='png'?'px':''}" style="background-image:url(img/fs_${s[0]}.${s[2]})"></i><figcaption><h3>${s[1]}</h3><p>${s[3]}</p></figcaption></figure>`).join('');
+tabs($('#who'),WHO,k=>$$('#four i').forEach((m,j)=>{m.style.backgroundPosition=`${k%6*20}% ${k>5?100:0}%`;m.setAttribute('aria-label',`${WHO[k]} ${SET[j][1]} 초상화`)}),6);
+
+/* 업데이트 내역 */
+const LIST=[
+ ['전투','고유특기,광역공격기,영물 특기,각성기,진형 숙련·연구·상성,전장 안개·척후,수상전,통솔,빠른전투,책사 강화,원군 두 세력,성 되찾기,전투 군량,이민족'],
+ ['일기토와 전장','일기토 고유특기,일기토 반격·회피,일기토 가문 비기,일기토 모드,컴퓨터 인공지능 강화,컴퓨터 몰아서 공격·포박,전장 부대 모습,전장 지형 알림,부대 병사·사기 표시,실제 피해 병사 수 표시,원군 도착 날짜 표시,황금판 2.6~2.8 반영,황금판 2.5 버그 수정,대사 맞춤법·조사 수정'],
+ ['인물','인연,연인,혼인·출산,장수 최대 1200명,추가 무장 347명,장수 얼굴 편집,장수 정보 편집,신무장 편집기,문관 관직,장수 병사 상한 3만,여러 장수 포상,등용 군사 조언,특기 개방,장수 수명 선택'],
+ ['천하','혼인 동맹,동맹 파기,투옥 (군주도 가능),포로 교환,협천자·황제 즉위,사계절,봄 봉록,병기 연구 기간,적벽대전 이벤트,PK 역사 이벤트 15종,하후돈의 눈,무술대회,낚시·어업,영물과 증표'],
+ ['화면과 편의','고해상도 화면,전략 지도 HD,전투맵 HD,사건 그림 HD,HD1·HD2,클래식1·클래식2,4K 지원,창 모드·전체 화면,마우스로 창 크기 조절,보물 정보 등록,사운드 모드,배경음악 교체,새 효과음,이름 입력 자판,키보드 입력,단축키,자동 저장,세력분포도,내 그림으로 얼굴 변경,메인창 옮기기,마우스 휠']
+];
+tabs($('#cat'),LIST.map(c=>c[0]),k=>{$('#list').innerHTML=LIST[k][1].split(',').map(x=>'<li>'+x+'</li>').join('')},0);
+
+/* 크게 보기 */
+const big=$('#big');let at=0;
+const see=k=>{at=(k+shots.length)%shots.length;const [n,t]=shots[at],i=big.querySelector('img');i.src='img/full_'+n+'.webp';i.alt=t+' 게임 화면';big.querySelector('b').textContent=t};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-big]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();see(shots.findIndex(s=>s[0]===a.dataset.big));big.showModal()});
+big.onclick=e=>{const g=e.target.dataset.go;if(g==='1'||g==='-1')see(at+ +g);else if(g==='0'||e.target.tagName==='IMG')big.close()};
+big.onkeydown=e=>{if(e.key==='ArrowRight')see(at+1);if(e.key==='ArrowLeft')see(at-1)};
+}
+</script>
+</body>
+</html>
