@@ -293,7 +293,7 @@ dialog button{padding:10px 14px;color:#d2ae6d}
 </style>
 </head>
 <body id="top">
-<a class="news" href="#down"><b>New Update Available</b><span>v2026.1226.1249</span></a>
+<a class="news" href="#down"><b>New Update Available</b><span>v2026.1226.1350</span></a>
 <header><div class="in">
  <b><a href="#top">삼국지 V 황금판</a></b>
  <nav aria-label="주요 항목"><a href="#hd">HD 화면</a><a href="#battle">전투</a><a href="#spirit">영물</a><a href="#duel">일기토</a><a href="#face">초상화</a><a href="#world">천하</a><a href="#all">업데이트 내역</a><a href="#how">설치</a></nav>
@@ -513,19 +513,19 @@ const VIDEO='NKci9PeiPJs',VIDEO_TITLE='최종 예고편';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-/* 내려받기: 버전은 릴리스에 함께 올린 v2026.1226.1249.txt 같은 텍스트 파일의 이름에서 읽습니다. 올린 시간은 쓰지 않습니다.
-   압축 파일의 용량, 해시, 내려받는 주소도 릴리스에서 읽으며, 이름에 HD, CLASSIC, MOVIE가 들어 있으면 알아봅니다. */
+/* 내려받기: 버전, 용량, 해시는 아래 KNOWN_VER와 KNOWN에 적은 값을 그대로 보여 줍니다. 새 압축 파일을 올릴 때마다 이 값을 고쳐서 index.html을 함께 올려 주세요.
+   AUTO를 true로 바꾸면 깃허브 릴리스에서 자동으로 읽습니다. 그때 버전은 함께 올린 v2026.1226.1249.txt 같은 텍스트 파일의 이름에서 읽습니다. */
+const AUTO=false;
 const REPO='kun77777/sam5goldce';
 const KIND={hd:/^SAM5GOLD.*_HD.*\.zip$/i,std:/^SAM5GOLD.*_CLASSIC.*\.zip$/i,movie:/^SAM5GOLD.*_MOVIE.*\.zip$/i};
-// 깃허브를 읽지 못할 때(같은 인터넷 주소에서 한 시간에 60번까지) 쓰는 값입니다. 새 압축 파일을 올리면 여기도 고쳐서 index.html을 함께 올려 주세요.
-const KNOWN_VER='v2026.1226.1249',KNOWN=[
- {kind:'hd',name:'SAM5GOLD_CE_HD.ZIP',size:2116486841,sum:'79dbf613898ca2edf88fe4ebc8546fed5cf0f0d5835c0dd2d9f38c694c3a1341'},
- {kind:'std',name:'SAM5GOLD_CE_CLASSIC.ZIP',size:902125074,sum:'5aae60c0b98870d4c59987aff0ca76fbcec119a4cab89980e2879d1f64216d22'},
+const KNOWN_VER='v2026.1226.1350',KNOWN=[
+ {kind:'hd',name:'SAM5GOLD_CE_HD.ZIP',size:2116486842,sum:'b3b5ddf8cb0d0fc74fc6fc387fb4f6c1ccfda673ad78754a5774a08136ca9782'},
+ {kind:'std',name:'SAM5GOLD_CE_CLASSIC.ZIP',size:902125076,sum:'846616c6135e3045faa7883904472ffa079dce2fb9778408c88ddc57b742d3a2'},
  {kind:'movie',name:'SAM5GOLD_CE_MOVIE.ZIP',size:290798062,sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'}];
 let got={at:0,list:[],ver:''};
-try{const v=JSON.parse(localStorage.getItem('release'));if(v?.list)got=v}catch{}
+if(AUTO)try{const v=JSON.parse(localStorage.getItem('release'));if(v?.list)got=v}catch{}
 const fresh=()=>Date.now()-got.at<12e4;
-const load=max=>Date.now()-got.at<max?Promise.resolve():fetch('https://api.github.com/repos/'+REPO+'/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+const load=max=>!AUTO||Date.now()-got.at<max?Promise.resolve():fetch('https://api.github.com/repos/'+REPO+'/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
  const list=Object.entries(KIND).flatMap(([kind,re])=>{const f=r.assets.filter(f=>re.test(f.name)&&f.digest).sort((a,b)=>a.name.length-b.name.length)[0];
   return f?[{kind,name:f.name,size:f.size,sum:f.digest.replace('sha256:','')}]:[]});
  got={at:Date.now(),list,ver:r.assets.map(f=>f.name.match(/^v?(\d{4}\.\d{4}\.\d{4})\.txt$/i)).filter(Boolean).map(m=>'v'+m[1]).sort().at(-1)||''};
