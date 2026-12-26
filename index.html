@@ -536,8 +536,8 @@ const load=max=>Date.now()-got.at<max?Promise.resolve():fetch('https://api.githu
 // 방금 읽은 값이 있으면 그대로 쓰고, 없으면 지난번에 읽은 값과 적어 둔 값 가운데 더 새로운 것을 씁니다.
 const best=()=>KNOWN.map(k=>{const g=got.list.find(f=>f.kind===k.kind);return g?fresh()?g:newer(k,g):k});
 const version=l=>l[0].sum===KNOWN[0].sum?[KNOWN_VER,got.ver].sort().at(-1):got.ver;
-// 게임 두 판은 버전, 영상은 올린 날짜와 시각
-const label=(f,l)=>f.kind!=='movie'&&version(l)||day(f.updated_at);
+// 세 파일 모두 같은 버전, 버전을 모르면 올린 날짜와 시각
+const label=(f,l)=>version(l)||day(f.updated_at);
 const show=()=>{const l=best();
  for(const f of l){const a=$('[data-dl='+f.kind+']'),up=a.parentNode.querySelector('.up'),mb=f.size/1048576;
   a.href='https://github.com/'+REPO+'/releases/latest/download/'+encodeURIComponent(f.name);
