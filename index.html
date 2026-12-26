@@ -293,7 +293,7 @@ dialog button{padding:10px 14px;color:#d2ae6d}
 </style>
 </head>
 <body id="top">
-<a class="news" href="#down"><b>New Update Available</b><span>2026.1225.0441</span></a>
+<a class="news" href="#down"><b>New Update Available</b><span>v2026.1226.1249</span></a>
 <header><div class="in">
  <b><a href="#top">삼국지 V 황금판</a></b>
  <nav aria-label="주요 항목"><a href="#hd">HD 화면</a><a href="#battle">전투</a><a href="#spirit">영물</a><a href="#duel">일기토</a><a href="#face">초상화</a><a href="#world">천하</a><a href="#all">업데이트 내역</a><a href="#how">설치</a></nav>
@@ -446,7 +446,7 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
   <div class="res" role="status"></div>
   <details><summary>해시(SHA-256)를 직접 비교하기</summary>
    <p>압축 파일이 있는 폴더의 주소창에 <code>cmd</code>를 입력하고 Enter를 누릅니다. 검은 창이 나오면 아래처럼 입력합니다. 파일 이름은 받은 파일에 맞게 적어 주세요.</p>
-   <p><code>certutil -hashfile SAM5GOLD_CE_HD_1.0.zip SHA256</code></p>
+   <p><code>certutil -hashfile SAM5GOLD_CE_HD.ZIP SHA256</code></p>
    <p>나온 글자가 아래와 모두 같으면 정상 파일입니다.</p>
    <dl id="sums"><dt>파일 정보를 읽는 중입니다</dt></dl>
   </details>
@@ -508,39 +508,44 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
 
 <script>
 {
-// 새 버전을 올릴 때는 아래 줄의 파일 이름만 고칩니다.
-const DL={hd:'SAM5GOLD_CE_HD_1.0.zip',std:'SAM5GOLD_CE_CLASSIC_1.0.zip',movie:'SAM5GOLD_CE_MOVIE_1.0.zip'};
 // 영상을 바꿀 때는 유튜브 주소 끝의 11글자와 제목을 고칩니다.
 const VIDEO='NKci9PeiPJs',VIDEO_TITLE='최종 예고편';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-for(const a of $$('[data-dl]'))a.href='https://github.com/kun77777/sam5goldce/releases/latest/download/'+DL[a.dataset.dl];
 
-/* 깃허브에 파일을 올린 시각과 크기를 읽어 내려받기 단추에 적습니다. 못 읽으면 지난번에 읽은 값을 쓰고, 그것도 없으면 시각을 비워 둡니다. */
-const ver=d=>new Date(Date.parse(d)+9*36e5).toISOString().replace(/\D/g,'').replace(/^(....)(....)(....).*/,'$1.$2.$3');
-const files=list=>{for(const a of $$('[data-dl]')){
- const f=list.find(x=>x.name===DL[a.dataset.dl]);if(!f)continue;
- const up=a.parentNode.querySelector('.up'),mb=f.size/1048576;
- up.dateTime=f.updated_at;up.innerHTML='<b>Latest Version</b>'+ver(f.updated_at);
- a.querySelector('small').textContent=mb<1000?Math.round(mb)+'MB':(mb/1024).toFixed(2)+'GB';
-}};
-// 올린 파일 정보. 깃허브를 읽지 못해도(같은 인터넷 주소에서 한 시간에 60번까지) 이 값으로 날짜, 용량, 해시가 나옵니다.
-// 새 압축 파일을 올리면 이 값도 새 파일에 맞게 고쳐서 index.html을 함께 올려 주세요.
-const KNOWN=[
- {name:'SAM5GOLD_CE_HD_1.0.zip',size:2116485270,updated_at:'2026-12-25T21:21:11Z',sum:'2816eeeb667112d629d3308ecdcbedbe845327a08f7d3aa1b2220d7ce693647e'},
- {name:'SAM5GOLD_CE_CLASSIC_1.0.zip',size:902124377,updated_at:'2026-12-25T21:21:01Z',sum:'fd37ff59653c4a90a09739a674c897d36615b62ceb25c571d8bbd595b82dc994'},
- {name:'SAM5GOLD_CE_MOVIE_1.0.zip',size:290798062,updated_at:'2026-12-24T19:02:04Z',sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'}];
-let got={at:0,list:[]};
-try{const v=JSON.parse(localStorage.getItem('files'));if(Array.isArray(v))got.list=v;else if(v?.list)got=v}catch{}
-const load=max=>Date.now()-got.at<max?Promise.resolve(got.list):fetch('https://api.github.com/repos/kun77777/sam5goldce/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
- got={at:Date.now(),list:r.assets.map(({name,size,updated_at,digest})=>({name,size,updated_at,sum:(digest||'').replace('sha256:','')})).filter(f=>Object.values(DL).includes(f.name))};
- try{localStorage.setItem('files',JSON.stringify(got))}catch{}
- return got.list});
-const sums=list=>$('#sums').replaceChildren(...list.filter(f=>f.sum).flatMap(f=>['dt',f.name,'dd',f.sum].map((x,i,l)=>{if(!(i%2))return;const e=document.createElement(l[i-1]);e.textContent=i===1?x+' ('+ver(f.updated_at)+')':x;return e}).filter(Boolean)));
-// 적어 둔 값과 깃허브에서 읽은 값 가운데 파일마다 더 새로운 것을 씁니다.
-const best=()=>KNOWN.map(k=>[k,...got.list.filter(f=>f.name===k.name&&f.sum)].reduce((a,b)=>Date.parse(b.updated_at)>Date.parse(a.updated_at)?b:a));
-// 맨 위 알림: 세 파일 가운데 가장 새로 올린 것의 날짜와 시각
-const show=()=>{const l=best();files(l);sums(l);$('.news span').textContent=l.map(f=>ver(f.updated_at)).sort().at(-1)};
+/* 내려받기: 깃허브 릴리스에 올린 파일을 읽어 버전, 용량, 해시, 내려받는 주소를 자동으로 맞춥니다.
+   버전은 함께 올린 v2026.1226.1249.txt 같은 텍스트 파일의 이름에서 읽습니다. 텍스트 파일이 없으면 올린 날짜와 시각을 적습니다.
+   압축 파일은 이름에 HD, CLASSIC, MOVIE가 들어 있으면 알아봅니다. */
+const REPO='kun77777/sam5goldce';
+const KIND={hd:/^SAM5GOLD.*_HD.*\.zip$/i,std:/^SAM5GOLD.*_CLASSIC.*\.zip$/i,movie:/^SAM5GOLD.*_MOVIE.*\.zip$/i};
+// 깃허브를 읽지 못할 때(같은 인터넷 주소에서 한 시간에 60번까지) 쓰는 값입니다. 새 압축 파일을 올리면 여기도 고쳐서 index.html을 함께 올려 주세요.
+const KNOWN_VER='v2026.1226.1249',KNOWN=[
+ {kind:'hd',name:'SAM5GOLD_CE_HD.ZIP',size:2116486841,updated_at:'2026-12-26T03:50:00Z',sum:'79dbf613898ca2edf88fe4ebc8546fed5cf0f0d5835c0dd2d9f38c694c3a1341'},
+ {kind:'std',name:'SAM5GOLD_CE_CLASSIC.ZIP',size:902125074,updated_at:'2026-12-26T03:50:00Z',sum:'5aae60c0b98870d4c59987aff0ca76fbcec119a4cab89980e2879d1f64216d22'},
+ {kind:'movie',name:'SAM5GOLD_CE_MOVIE.ZIP',size:290798062,updated_at:'2026-12-24T19:02:04Z',sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'}];
+const day=d=>new Date(Date.parse(d)+9*36e5).toISOString().replace(/\D/g,'').replace(/^(....)(....)(....).*/,'$1.$2.$3');
+const newer=(a,b)=>Date.parse(b.updated_at)>Date.parse(a.updated_at)?b:a;
+let got={at:0,list:[],ver:''};
+try{const v=JSON.parse(localStorage.getItem('release'));if(v?.list)got=v}catch{}
+const fresh=()=>Date.now()-got.at<12e4;
+const load=max=>Date.now()-got.at<max?Promise.resolve():fetch('https://api.github.com/repos/'+REPO+'/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+ const list=Object.entries(KIND).flatMap(([kind,re])=>{const l=r.assets.filter(f=>re.test(f.name)&&f.digest);if(!l.length)return[];
+  const{name,size,updated_at,digest}=l.reduce(newer);return[{kind,name,size,updated_at,sum:digest.replace('sha256:','')}]});
+ got={at:Date.now(),list,ver:r.assets.map(f=>f.name.match(/^v?(\d{4}\.\d{4}\.\d{4})\.txt$/i)).filter(Boolean).map(m=>'v'+m[1]).sort().at(-1)||''};
+ try{localStorage.setItem('release',JSON.stringify(got))}catch{}});
+// 방금 읽은 값이 있으면 그대로 쓰고, 없으면 지난번에 읽은 값과 적어 둔 값 가운데 더 새로운 것을 씁니다.
+const best=()=>KNOWN.map(k=>{const g=got.list.find(f=>f.kind===k.kind);return g?fresh()?g:newer(k,g):k});
+const version=l=>l[0].sum===KNOWN[0].sum?[KNOWN_VER,got.ver].sort().at(-1):got.ver;
+// 게임 두 판은 버전, 영상은 올린 날짜와 시각
+const label=(f,l)=>f.kind!=='movie'&&version(l)||day(f.updated_at);
+const show=()=>{const l=best();
+ for(const f of l){const a=$('[data-dl='+f.kind+']'),up=a.parentNode.querySelector('.up'),mb=f.size/1048576;
+  a.href='https://github.com/'+REPO+'/releases/latest/download/'+encodeURIComponent(f.name);
+  up.dateTime=f.updated_at;up.innerHTML='<b>Latest Version</b>'+label(f,l);
+  a.querySelector('small').textContent=mb<1000?Math.round(mb)+'MB':(mb/1024).toFixed(2)+'GB'}
+ $('#sums').replaceChildren(...l.flatMap(f=>[['dt',f.name+' ('+label(f,l)+')'],['dd',f.sum]]).map(([t,x])=>{const e=document.createElement(t);e.textContent=x;return e}));
+ // 맨 위 알림
+ $('.news span').textContent=version(l)||l.map(f=>day(f.updated_at)).sort().at(-1)};
 show();load(12e4).then(show).catch(()=>{});
 
 /* 받은 파일 확인: PC 안에서 SHA-256을 계산해 깃허브가 알려 주는 값과 비교합니다. 파일은 어디로도 보내지 않습니다. */
@@ -579,7 +584,7 @@ const check=async f=>{
  job.onmessage=({data:d})=>{if(me!==turn)return;if(d.at)return void(bar.value=d.at);
   if(d.err)return end('','파일을 읽지 못했습니다','파일을 옮기거나 지웠는지 확인하고 다시 넣어 주세요.');
   const g=list.find(x=>x.sum===d.sum);
-  g?end('ok','정상 파일입니다','홈페이지에 올린 '+g.name+' 파일과 똑같습니다. '+'Latest Version '+ver(g.updated_at)):end('bad','홈페이지의 최신 파일과 다릅니다',BAD)};
+  g?end('ok','정상 파일입니다','홈페이지에 올린 '+g.name+' 파일과 똑같습니다. '+'Latest Version '+label(g,list)):end('bad','홈페이지의 최신 파일과 다릅니다',BAD)};
  job.postMessage(f)};
 pin.onchange=()=>{if(pin.files[0])check(pin.files[0]);pin.value=''};
 addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();const on=drop.contains(e.target);drop.classList.toggle('over',on);if(!on)e.dataTransfer.dropEffect='none'});
