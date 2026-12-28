@@ -51,6 +51,7 @@ header a{text-decoration:none;padding:10px 0}
 header nav a:hover{color:var(--gold)}
 .btn{display:inline-block;padding:15px 38px;background:#d2ae6d;color:#14110a;font-weight:700;font-size:18px;line-height:1.4;text-align:center;text-decoration:none;box-shadow:0 0 0 3px #0c0d10,0 0 0 4px #d2ae6d}
 .btn:hover{background:#e6c78d}
+.btn.off,.btn.off:hover{background:#3a3c42;color:#c9c6bd;box-shadow:0 0 0 3px #0c0d10,0 0 0 4px #5a5c62;cursor:default}
 header .btn{margin-left:auto;padding:7px 20px;font-size:16px;box-shadow:none}
 
 /* 큰 그림 화면: 그림은 오른쪽, 글은 왼쪽 */
@@ -293,7 +294,7 @@ dialog button{padding:10px 14px;color:#d2ae6d}
 </style>
 </head>
 <body id="top">
-<a class="news" href="#down"><b>New Update Available</b><span>v2026.1226.1350</span></a>
+<a class="news" href="#down"><b>업데이트 준비 중입니다</b></a>
 <header><div class="in">
  <b><a href="#top">삼국지 V 황금판</a></b>
  <nav aria-label="주요 항목"><a href="#hd">HD 화면</a><a href="#battle">전투</a><a href="#spirit">영물</a><a href="#duel">일기토</a><a href="#face">초상화</a><a href="#world">천하</a><a href="#all">업데이트 내역</a><a href="#how">설치</a></nav>
@@ -418,23 +419,23 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
 <section id="down" class="down">
  <img src="img/title.webp" alt="" loading="lazy" width="1600" height="1184">
  <div class="in">
- <div class="mid"><h2>내려받기</h2><p class="lead">게임 규칙과 새 기능은 두 판이 같고, 세이브도 서로 옮겨 쓸 수 있습니다.</p></div>
+ <div class="mid"><h2>내려받기</h2><p class="lead">새 버전을 준비하고 있습니다. 준비가 끝나면 여기에서 내려받을 수 있습니다.</p><p class="lead">게임 규칙과 새 기능은 두 판이 같고, 세이브도 서로 옮겨 쓸 수 있습니다.</p></div>
  <div class="ed">
   <div>
    <h3>HD 판</h3>
    <p>처음 하시거나 최신 PC, 큰 모니터를 쓰신다면 이 판을 권합니다.</p>
    <ul><li>새로 그린 고해상도 화면, 4K 모니터 지원</li><li>모든 초상화</li><li>클래식판 실행 파일도 함께 들어 있음</li></ul>
-   <div class="get"><a class="btn" data-dl="hd" target="_blank" rel="noopener">HD 판 내려받기<small>1.97GB</small></a><span class="up"></span></div>
+   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
   </div>
   <div>
    <h3>클래식판</h3>
    <p>옛 도트 느낌이 좋거나 PC 성능이 낮다면 이 판이 가볍습니다.</p>
    <ul><li>원래 그림을 선명하게 확대</li><li>초상화 클래식1, 클래식2</li></ul>
-   <div class="get"><a class="btn" data-dl="std" target="_blank" rel="noopener">클래식판 내려받기<small>860MB</small></a><span class="up"></span></div>
+   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
   </div>
   <div class="mov">
    <div><h3>오프닝 영상</h3><p>두 판에 함께 쓰는 영상입니다. 받지 않으면 오프닝 대신 짧은 로고가 나옵니다. 엔딩 영상은 두 판에 이미 들어 있습니다.</p></div>
-   <div class="get"><a class="btn" data-dl="movie" target="_blank" rel="noopener">영상 내려받기<small>277MB</small></a><span class="up"></span></div>
+   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
   </div>
  </div>
  <div class="chk" id="check">
@@ -534,13 +535,7 @@ const load=max=>!AUTO||Date.now()-got.at<max?Promise.resolve():fetch('https://ap
 const best=()=>{const g=fresh()||got.ver>=KNOWN_VER,list=KNOWN.map(k=>g&&got.list.find(f=>f.kind===k.kind)||k);
  return{list,ver:g&&got.ver||(list[0].sum===KNOWN[0].sum?KNOWN_VER:'')}};
 const show=()=>{const{list,ver}=best();
- for(const f of list){const a=$('[data-dl='+f.kind+']'),mb=f.size/1048576;
-  a.href='https://github.com/'+REPO+'/releases/latest/download/'+encodeURIComponent(f.name);
-  a.parentNode.querySelector('.up').innerHTML=ver&&'<b>Latest Version</b>'+ver;
-  a.querySelector('small').textContent=mb<1000?Math.round(mb)+'MB':(mb/1024).toFixed(2)+'GB'}
- $('#sums').replaceChildren(...list.flatMap(f=>[['dt',f.name+(ver&&' ('+ver+')')],['dd',f.sum]]).map(([t,x])=>{const e=document.createElement(t);e.textContent=x;return e}));
- // 맨 위 알림
- $('.news span').textContent=ver};
+ $('#sums').replaceChildren(...list.flatMap(f=>[['dt',f.name+(ver&&' ('+ver+')')],['dd',f.sum]]).map(([t,x])=>{const e=document.createElement(t);e.textContent=x;return e}))};
 show();load(12e4).then(show).catch(()=>{});
 
 /* 받은 파일 확인: PC 안에서 SHA-256을 계산해 깃허브가 알려 주는 값과 비교합니다. 파일은 어디로도 보내지 않습니다. */
@@ -563,7 +558,7 @@ const work=()=>{
  }catch{postMessage({err:1})}}};
 const box=$('#check'),drop=box.querySelector('.drop'),pin=drop.querySelector('input'),bar=box.querySelector('progress'),res=box.querySelector('.res');let job,turn=0;
 const say=(c,t,p)=>{res.className='res '+c;const b=document.createElement('b'),q=document.createElement('p');b.textContent=t;q.textContent=p;res.replaceChildren(b,q)};
-const BAD='예전에 받은 파일이거나, 받다가 깨졌거나, 누군가 고친 파일일 수 있습니다. 실행하지 말고 이 홈페이지에서 다시 받아 주세요.';
+const BAD='예전에 받은 파일이거나, 받다가 깨졌거나, 누군가 고친 파일일 수 있습니다. 실행하지 말고, 새 버전이 올라오면 이 홈페이지에서 받아 주세요.';
 const check=async f=>{
  const me=++turn;job?.terminate();bar.hidden=true;
  if(!/\.zip$/i.test(f.name))return say('','압축 파일(zip)을 넣어 주세요','압축을 푼 뒤의 파일이나 폴더가 아니라, 받은 압축 파일 그대로 확인합니다.');
@@ -571,7 +566,7 @@ const check=async f=>{
  try{await load(15e3)}catch{}
  const{list,ver}=best();
  if(me!==turn)return;
- if(!list.some(x=>x.size===f.size))return say('bad','홈페이지의 최신 파일과 다릅니다',BAD);
+ if(!list.some(x=>x.size===f.size))return say('bad','홈페이지에 올렸던 파일과 다릅니다',BAD);
  bar.value=0;bar.hidden=false;
  const url=URL.createObjectURL(new Blob(['('+work+')()'],{type:'text/javascript'}));job=new Worker(url);URL.revokeObjectURL(url);
  const end=(...a)=>{job.terminate();bar.hidden=true;say(...a)};
@@ -579,7 +574,7 @@ const check=async f=>{
  job.onmessage=({data:d})=>{if(me!==turn)return;if(d.at)return void(bar.value=d.at);
   if(d.err)return end('','파일을 읽지 못했습니다','파일을 옮기거나 지웠는지 확인하고 다시 넣어 주세요.');
   const g=list.find(x=>x.sum===d.sum);
-  g?end('ok','정상 파일입니다','홈페이지에 올린 '+g.name+' 파일과 똑같습니다. '+(ver&&'Latest Version '+ver)):end('bad','홈페이지의 최신 파일과 다릅니다',BAD)};
+  g?end('ok','정상 파일입니다','홈페이지에 올렸던 '+g.name+' 파일과 똑같습니다. '+(ver&&'버전 '+ver)):end('bad','홈페이지에 올렸던 파일과 다릅니다',BAD)};
  job.postMessage(f)};
 pin.onchange=()=>{if(pin.files[0])check(pin.files[0]);pin.value=''};
 addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();const on=drop.contains(e.target);drop.classList.toggle('over',on);if(!on)e.dataTransfer.dropEffect='none'});
@@ -627,7 +622,7 @@ tabs(cmp.querySelector('.keys'),CMP.map(c=>`<img src="img/cmp_${c[0]}_b.webp" al
 
 /* 효과음 들어 보기: a = 원본, b = 새 효과음 */
 const au=new Audio(),snd=$('#snd');au.preload='none';
-snd.innerHTML=[['gakin','칼 부딪치는 소리'],['yumiya','화살 소리'],['issei','함성'],['rakurai','벼락']].map(([n,t])=>`<div><h3>${t}</h3><p><button type="button" data-s="${n}_a" aria-label="${t} 원본 듣기">원본</button><button type="button" data-s="${n}_b" aria-label="${t} 새 효과음 듣기">새 효과음</button></p></div>`).join('');
+snd.innerHTML=[['gakin','칼 부딪치는 소리'],['yumiya','화살 소리'],['issei','합격'],['rakurai','벼락']].map(([n,t])=>`<div><h3>${t}</h3><p><button type="button" data-s="${n}_a" aria-label="${t} 원본 듣기">원본</button><button type="button" data-s="${n}_b" aria-label="${t} 새 효과음 듣기">새 효과음</button></p></div>`).join('');
 const off=()=>snd.querySelector('.on')?.classList.remove('on');au.onended=off;
 snd.onclick=e=>{const b=e.target.closest('button');if(!b)return;off();b.classList.add('on');au.src='snd/'+b.dataset.s+'.mp3';au.play().catch(off)};
 
