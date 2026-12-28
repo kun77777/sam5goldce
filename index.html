@@ -51,7 +51,6 @@ header a{text-decoration:none;padding:10px 0}
 header nav a:hover{color:var(--gold)}
 .btn{display:inline-block;padding:15px 38px;background:#d2ae6d;color:#14110a;font-weight:700;font-size:18px;line-height:1.4;text-align:center;text-decoration:none;box-shadow:0 0 0 3px #0c0d10,0 0 0 4px #d2ae6d}
 .btn:hover{background:#e6c78d}
-.btn.off,.btn.off:hover{background:#3a3c42;color:#c9c6bd;box-shadow:0 0 0 3px #0c0d10,0 0 0 4px #5a5c62;cursor:default}
 header .btn{margin-left:auto;padding:7px 20px;font-size:16px;box-shadow:none}
 
 /* 큰 그림 화면: 그림은 오른쪽, 글은 왼쪽 */
@@ -68,6 +67,7 @@ header .btn{margin-left:auto;padding:7px 20px;font-size:16px;box-shadow:none}
 .play img,.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 button.play::after{content:"";position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#0c0d10d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M37 29v34l28-17z' fill='%23e6c78d'/%3E%3C/svg%3E");box-shadow:0 0 0 2px #e6c78d}
 button.play:hover::after{background-color:#3a2f1b}
+#vids .play+h2{margin-top:96px}
 .more{display:inline-block;margin-top:22px;padding:8px 0;color:var(--gold)}
 
 /* 작은 그림을 누르면 큰 그림이 바뀌는 화면 */
@@ -295,7 +295,7 @@ dialog button{padding:10px 14px;color:#d2ae6d}
 </style>
 </head>
 <body id="top">
-<a class="news" href="#down"><b>업데이트 준비 중입니다</b></a>
+<a class="news" href="#down"><b>New Update Available</b><span>v2026.1228.2215</span></a>
 <header><div class="in">
  <b><a href="#top">삼국지 V 황금판</a></b>
  <nav aria-label="주요 항목"><a href="#hd">HD 화면</a><a href="#battle">전투</a><a href="#spirit">영물</a><a href="#duel">일기토</a><a href="#face">초상화</a><a href="#world">천하</a><a href="#all">업데이트 내역</a><a href="#how">설치</a></nav>
@@ -314,8 +314,7 @@ dialog button{padding:10px 14px;color:#d2ae6d}
 </section>
 
 <section id="video" class="mid" style="background:var(--bg2)"><div class="in">
- <h2 id="vt"></h2>
- <button class="play" id="play" type="button"></button>
+ <div id="vids"></div>
  <a class="more" href="https://www.youtube.com/@KunsClassicGameStudio" target="_blank" rel="noopener">유튜브에서 다른 영상 보기</a>
 </div></section>
 
@@ -424,23 +423,27 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
 <section id="down" class="down">
  <img src="img/title.webp" alt="" loading="lazy" width="1600" height="1184">
  <div class="in">
- <div class="mid"><h2>내려받기</h2><p class="lead">새 버전을 준비하고 있습니다. 준비가 끝나면 여기에서 내려받을 수 있습니다.</p><p class="lead">게임 규칙과 새 기능은 두 판이 같고, 세이브도 서로 옮겨 쓸 수 있습니다.</p></div>
+ <div class="mid"><h2>내려받기</h2><p class="lead">게임 규칙과 새 기능은 두 판이 같고, 세이브도 서로 옮겨 쓸 수 있습니다.</p></div>
  <div class="ed">
   <div>
    <h3>HD 판</h3>
    <p>처음 하시거나 최신 PC, 큰 모니터를 쓰신다면 이 판을 권합니다.</p>
    <ul><li>새로 그린 고해상도 화면, 4K 모니터 지원</li><li>모든 초상화</li><li>클래식판 실행 파일도 함께 들어 있음</li></ul>
-   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
+   <div class="get"><a class="btn" data-dl="hd" target="_blank" rel="noopener">HD 판 내려받기<small>1.73GB</small></a><span class="up"></span></div>
   </div>
   <div>
    <h3>클래식판</h3>
    <p>옛 도트 느낌이 좋거나 PC 성능이 낮다면 이 판이 가볍습니다.</p>
    <ul><li>원래 그림을 선명하게 확대</li><li>초상화 클래식1, 클래식2</li></ul>
-   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
+   <div class="get"><a class="btn" data-dl="std" target="_blank" rel="noopener">클래식판 내려받기<small>380MB</small></a><span class="up"></span></div>
   </div>
   <div class="mov">
-   <div><h3>오프닝 영상</h3><p>두 판에 함께 쓰는 영상입니다. 받지 않으면 오프닝 대신 짧은 로고가 나옵니다. 엔딩 영상은 두 판에 이미 들어 있습니다.</p></div>
-   <div class="get"><span class="btn off">업데이트 준비 중</span></div>
+   <div><h3>오프닝 영상</h3><p>두 판에 함께 쓰는 영상입니다. 받지 않으면 오프닝 대신 짧은 로고가 나옵니다.</p></div>
+   <div class="get"><a class="btn" data-dl="open" target="_blank" rel="noopener">오프닝 내려받기<small>277MB</small></a><span class="up"></span></div>
+  </div>
+  <div class="mov">
+   <div><h3>엔딩 영상</h3><p>천하를 통일하면 나오는 영상으로, 두 판에 함께 씁니다. 받지 않으면 엔딩 영상 없이 넘어갑니다.</p></div>
+   <div class="get"><a class="btn" data-dl="end" target="_blank" rel="noopener">엔딩 내려받기<small>508MB</small></a><span class="up"></span></div>
   </div>
  </div>
  <div class="chk" id="check">
@@ -474,9 +477,9 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
 <section id="how" class="light"><div class="in">
  <h2 class="mid">설치 방법</h2>
  <ol class="steps">
-  <li><h3>압축 파일을 받습니다</h3><p>위에서 HD 판이나 클래식판을 선택합니다. 오프닝을 보시려면 영상도 받습니다.</p></li>
+  <li><h3>압축 파일을 받습니다</h3><p>위에서 HD 판이나 클래식판을 선택합니다. 오프닝과 엔딩을 보시려면 영상도 받습니다.</p></li>
   <li><h3>폴더에 풉니다</h3><p>반디집 등으로 풀어 주세요. 다른 패치는 필요 없습니다.</p></li>
-  <li><h3>오프닝 영상을 넣습니다</h3><p>영상 압축 파일에 든 <code>OPEN.mp4</code>를 실행 파일이 있는 폴더에 넣고, 같은 이름의 파일을 덮어씁니다.</p></li>
+  <li><h3>오프닝·엔딩 영상을 넣습니다</h3><p>영상 압축 파일에 든 <code>OPEN.mp4</code>와 <code>END.mp4</code>를 실행 파일이 있는 폴더에 넣습니다. 같은 이름의 파일이 있으면 덮어씁니다.</p></li>
   <li><h3>실행 파일을 켭니다</h3><p>HD 판은 <code>SAM5GOLD_CE_HD.exe</code>, 클래식판은 <code>SAM5GOLD_CE_CLASSIC.exe</code>입니다.</p></li>
  </ol>
 </div></section>
@@ -514,8 +517,8 @@ auto|자동 저장|매달 자동으로 저장하고, 최근 열 개를 남깁니
 
 <script>
 {
-// 영상을 바꿀 때는 유튜브 주소 끝의 11글자와 제목을 고칩니다.
-const VIDEO='NKci9PeiPJs',VIDEO_TITLE='최종 예고편';
+// 영상: 위에서부터 차례로 나옵니다. 바꿀 때는 유튜브 주소 끝의 11글자와 제목을 고칩니다.
+const VIDEOS=[['VM7hz64q6OQ','1.1 업데이트 영상'],['NKci9PeiPJs','최종 예고편']];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -523,11 +526,12 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
    AUTO를 true로 바꾸면 깃허브 릴리스에서 자동으로 읽습니다. 그때 버전은 함께 올린 v2026.1226.1249.txt 같은 텍스트 파일의 이름에서 읽습니다. */
 const AUTO=false;
 const REPO='kun77777/sam5goldce';
-const KIND={hd:/^SAM5GOLD.*_HD.*\.zip$/i,std:/^SAM5GOLD.*_CLASSIC.*\.zip$/i,movie:/^SAM5GOLD.*_MOVIE.*\.zip$/i};
-const KNOWN_VER='v2026.1226.1350',KNOWN=[
- {kind:'hd',name:'SAM5GOLD_CE_HD.ZIP',size:2116486842,sum:'b3b5ddf8cb0d0fc74fc6fc387fb4f6c1ccfda673ad78754a5774a08136ca9782'},
- {kind:'std',name:'SAM5GOLD_CE_CLASSIC.ZIP',size:902125076,sum:'846616c6135e3045faa7883904472ffa079dce2fb9778408c88ddc57b742d3a2'},
- {kind:'movie',name:'SAM5GOLD_CE_MOVIE.ZIP',size:290798062,sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'}];
+const KIND={hd:/^SAM5GOLD.*_HD.*\.zip$/i,std:/^SAM5GOLD.*_CLASSIC.*\.zip$/i,open:/^SAM5GOLD.*_OPENING.*\.zip$/i,end:/^SAM5GOLD.*_ENDING.*\.zip$/i};
+const KNOWN_VER='v2026.1228.2215',KNOWN=[
+ {kind:'hd',name:'SAM5GOLD_CE_HD.ZIP',size:1853231375,sum:'f015bd8839190c7753f3923e7df58fd832d2ae3fd141b5d22de8703cc8831c86'},
+ {kind:'std',name:'SAM5GOLD_CE_CLASSIC.ZIP',size:398697392,sum:'540b1613648ed060020b6a3176a514ed2e26a664eccff4b80777126bb0c06962'},
+ {kind:'open',name:'SAM5GOLD_CE_OPENING.ZIP',size:290798062,sum:'74990775ca8babd4258b121614d1c1e5a6bd86be66d1329403016386ba2c2e9e'},
+ {kind:'end',name:'SAM5GOLD_CE_ENDING.ZIP',size:532435694,sum:'0bb144551411bb9d5dec5357127716a2d270ab433b1880b28b0fc5b7e5a15990'}];
 let got={at:0,list:[],ver:''};
 if(AUTO)try{const v=JSON.parse(localStorage.getItem('release'));if(v?.list)got=v}catch{}
 const fresh=()=>Date.now()-got.at<12e4;
@@ -540,7 +544,13 @@ const load=max=>!AUTO||Date.now()-got.at<max?Promise.resolve():fetch('https://ap
 const best=()=>{const g=fresh()||got.ver>=KNOWN_VER,list=KNOWN.map(k=>g&&got.list.find(f=>f.kind===k.kind)||k);
  return{list,ver:g&&got.ver||(list[0].sum===KNOWN[0].sum?KNOWN_VER:'')}};
 const show=()=>{const{list,ver}=best();
- $('#sums').replaceChildren(...list.flatMap(f=>[['dt',f.name+(ver&&' ('+ver+')')],['dd',f.sum]]).map(([t,x])=>{const e=document.createElement(t);e.textContent=x;return e}))};
+ for(const f of list){const a=$('[data-dl='+f.kind+']'),mb=f.size/1048576;
+  a.href='https://github.com/'+REPO+'/releases/latest/download/'+encodeURIComponent(f.name);
+  a.parentNode.querySelector('.up').innerHTML=ver&&'<b>Latest Version</b>'+ver;
+  a.querySelector('small').textContent=mb<1000?Math.round(mb)+'MB':(mb/1024).toFixed(2)+'GB'}
+ $('#sums').replaceChildren(...list.flatMap(f=>[['dt',f.name+(ver&&' ('+ver+')')],['dd',f.sum]]).map(([t,x])=>{const e=document.createElement(t);e.textContent=x;return e}));
+ // 맨 위 알림
+ $('.news span').textContent=ver};
 show();load(12e4).then(show).catch(()=>{});
 
 /* 받은 파일 확인: PC 안에서 SHA-256을 계산해 깃허브가 알려 주는 값과 비교합니다. 파일은 어디로도 보내지 않습니다. */
@@ -563,7 +573,7 @@ const work=()=>{
  }catch{postMessage({err:1})}}};
 const box=$('#check'),drop=box.querySelector('.drop'),pin=drop.querySelector('input'),bar=box.querySelector('progress'),res=box.querySelector('.res');let job,turn=0;
 const say=(c,t,p)=>{res.className='res '+c;const b=document.createElement('b'),q=document.createElement('p');b.textContent=t;q.textContent=p;res.replaceChildren(b,q)};
-const BAD='예전에 받은 파일이거나, 받다가 깨졌거나, 누군가 고친 파일일 수 있습니다. 실행하지 말고, 새 버전이 올라오면 이 홈페이지에서 받아 주세요.';
+const BAD='예전에 받은 파일이거나, 받다가 깨졌거나, 누군가 고친 파일일 수 있습니다. 실행하지 말고 이 홈페이지에서 다시 받아 주세요.';
 const check=async f=>{
  const me=++turn;job?.terminate();bar.hidden=true;
  if(!/\.zip$/i.test(f.name))return say('','압축 파일(zip)을 넣어 주세요','압축을 푼 뒤의 파일이나 폴더가 아니라, 받은 압축 파일 그대로 확인합니다.');
@@ -571,7 +581,7 @@ const check=async f=>{
  try{await load(15e3)}catch{}
  const{list,ver}=best();
  if(me!==turn)return;
- if(!list.some(x=>x.size===f.size))return say('bad','홈페이지에 올렸던 파일과 다릅니다',BAD);
+ if(!list.some(x=>x.size===f.size))return say('bad','홈페이지의 최신 파일과 다릅니다',BAD);
  bar.value=0;bar.hidden=false;
  const url=URL.createObjectURL(new Blob(['('+work+')()'],{type:'text/javascript'}));job=new Worker(url);URL.revokeObjectURL(url);
  const end=(...a)=>{job.terminate();bar.hidden=true;say(...a)};
@@ -579,7 +589,7 @@ const check=async f=>{
  job.onmessage=({data:d})=>{if(me!==turn)return;if(d.at)return void(bar.value=d.at);
   if(d.err)return end('','파일을 읽지 못했습니다','파일을 옮기거나 지웠는지 확인하고 다시 넣어 주세요.');
   const g=list.find(x=>x.sum===d.sum);
-  g?end('ok','정상 파일입니다','홈페이지에 올렸던 '+g.name+' 파일과 똑같습니다. '+(ver&&'버전 '+ver)):end('bad','홈페이지에 올렸던 파일과 다릅니다',BAD)};
+  g?end('ok','정상 파일입니다','홈페이지에 올린 '+g.name+' 파일과 똑같습니다. '+(ver&&'Latest Version '+ver)):end('bad','홈페이지의 최신 파일과 다릅니다',BAD)};
  job.postMessage(f)};
 pin.onchange=()=>{if(pin.files[0])check(pin.files[0]);pin.value=''};
 addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();const on=drop.contains(e.target);drop.classList.toggle('over',on);if(!on)e.dataTransfer.dropEffect='none'});
@@ -587,15 +597,18 @@ addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('over
 addEventListener('drop',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&drop.contains(e.target))check(f)});
 
 /* 영상: 누르면 그 자리에서 재생합니다. 유튜브는 PC에 있는 파일에서는 재생을 막으므로 그때만 유튜브를 엽니다. */
-$('#vt').textContent=VIDEO_TITLE;
-const play=$('#play');play.setAttribute('aria-label',VIDEO_TITLE+' 재생');
-play.innerHTML='<img alt="" src="https://i.ytimg.com/vi/'+VIDEO+'/maxresdefault.jpg">';
-play.onclick=()=>{
- if(location.protocol==='file:')return void window.open('https://www.youtube.com/watch?v='+VIDEO,'_blank','noopener');
- const box=document.createElement('div');box.className='play';
- box.innerHTML='<iframe title="'+VIDEO_TITLE+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+VIDEO+'?autoplay=1&rel=0"></iframe>';
- play.replaceWith(box);box.firstChild.focus();
-};
+for(const [id,name] of VIDEOS){
+ const h=document.createElement('h2'),play=document.createElement('button');h.textContent=name;
+ play.className='play';play.type='button';play.setAttribute('aria-label',name+' 재생');
+ play.innerHTML='<img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg">';
+ play.onclick=()=>{
+  if(location.protocol==='file:')return void window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');
+  const box=document.createElement('div');box.className='play';
+  box.innerHTML='<iframe title="'+name+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0"></iframe>';
+  play.replaceWith(box);box.firstChild.focus();
+ };
+ $('#vids').append(h,play);
+}
 
 /* 게임 화면: 한 줄 = 그림 이름|제목|설명 */
 const rows=s=>s.split('\n').map(l=>l.split('|')),shots=[];
